@@ -1,0 +1,54 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  name: `${site.name} ${site.branch}`,
+  servesCuisine: 'Türk tatlıları, helva',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: [site.address.district, site.address.street, site.address.number].filter(Boolean).join(', '),
+    addressLocality: 'Pursaklar', addressRegion: 'Ankara', addressCountry: 'TR',
+  },
+  openingHours: 'Mo-Su 10:00-01:00',
+  sameAs: [site.instagram],
+  ...(site.phone ? { telephone: site.phone } : {}),
+};
+---
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <!-- Tanıtım taslağı: işletme onaylayana kadar arama motorlarına kapalı. Satıştan sonra bu satırı kaldır. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f3e6cf" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2a1a12" media="(prefers-color-scheme: dark)" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+    <script is:inline>
+      // Saat 19:00 ile 06:00 arası gece teması (İstanbul saati). Kullanıcı seçimi önceliklidir.
+      (function () {
+        var saved = null; try { saved = localStorage.getItem('ha-theme'); } catch (e) {}
+        var h = Number(new Intl.DateTimeFormat('tr-TR', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Istanbul' }).format(new Date()));
+        var t = saved || ((h >= 19 || h < 6) ? 'night' : 'day');
+        document.documentElement.dataset.theme = t;
+        if (!CSS.supports('animation-timeline: view()')) document.documentElement.classList.add('no-sda');
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

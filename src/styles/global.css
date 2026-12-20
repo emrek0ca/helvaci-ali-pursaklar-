@@ -1,0 +1,122 @@
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/manrope';
+
+@view-transition { navigation: auto; }
+
+:root {
+  --tahin: oklch(94% 0.03 80);
+  --tahin-2: oklch(90% 0.045 78);
+  --irmik: oklch(72% 0.13 65);
+  --irmik-2: oklch(64% 0.13 55);
+  --bakir: oklch(58% 0.13 45);
+  --pekmez: oklch(26% 0.05 40);
+  --pekmez-2: oklch(34% 0.06 42);
+  --fistik: oklch(62% 0.13 125);
+  --kiraz: oklch(55% 0.17 25);
+
+  --bg: var(--tahin);
+  --bg-2: var(--tahin-2);
+  --ink: var(--pekmez);
+  --ink-soft: color-mix(in oklch, var(--pekmez) 72%, var(--tahin));
+  --line: color-mix(in oklch, var(--pekmez) 16%, transparent);
+  --card: oklch(97% 0.02 82);
+  --steam: oklch(62% 0.05 55);
+
+  --display: 'Fraunces Variable', 'Georgia', serif;
+  --body: 'Manrope Variable', system-ui, sans-serif;
+  --radius: 28px;
+  --wrap: min(1180px, 100% - 2.5rem);
+  color-scheme: light;
+}
+
+:root[data-theme='night'] {
+  --bg: oklch(21% 0.035 42);
+  --bg-2: oklch(25% 0.04 42);
+  --ink: oklch(93% 0.03 80);
+  --ink-soft: oklch(80% 0.04 75);
+  --line: oklch(93% 0.03 80 / 0.14);
+  --card: oklch(27% 0.045 42);
+  --steam: oklch(80% 0.04 70);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: clamp(1rem, .95rem + .25vw, 1.12rem);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .6s ease, color .6s ease;
+}
+/* kâğıt dokusu */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 100;
+  opacity: .07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme='night'] body::after { mix-blend-mode: screen; opacity: .05; }
+
+img, svg { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--irmik); outline-offset: 3px; border-radius: 8px; }
+
+.wrap { width: var(--wrap); margin-inline: auto; }
+.display {
+  font-family: var(--display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: .95;
+  text-wrap: balance;
+}
+.eyebrow {
+  font-size: .78rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--bakir);
+}
+:root[data-theme='night'] .eyebrow { color: var(--irmik); }
+p { text-wrap: pretty; }
+
+.btn {
+  --b: var(--pekmez);
+  display: inline-flex; align-items: center; gap: .6em;
+  padding: .95em 1.4em; border-radius: 999px;
+  font-weight: 700; text-decoration: none; font-size: .98rem;
+  background: var(--b); color: var(--tahin);
+  border: 1.5px solid var(--b);
+  transition: transform .25s cubic-bezier(.2,.9,.3,1.4), background .25s, color .25s;
+}
+.btn:hover { transform: translateY(-2px) rotate(-1deg); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink); }
+.btn.irmik { --b: var(--irmik); color: var(--pekmez); }
+:root[data-theme='night'] .btn:not(.ghost):not(.irmik) { --b: var(--tahin); color: var(--pekmez); }
+.btn svg { width: 1.1em; height: 1.1em; flex: none; }
+
+/* Kaydırmayla beliren öğeler: scroll-driven animations, desteklemeyende IntersectionObserver */
+.reveal { opacity: 1; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 28%;
+    }
+  }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(40px) scale(.98); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+html.no-sda .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+html.no-sda .reveal.in { opacity: 1; transform: none; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,3 @@
+# Tanıtım taslağı: işletme onaylayana kadar arama motorlarına kapalı
+User-agent: *
+Disallow: /

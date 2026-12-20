@@ -1,0 +1,507 @@
+---
+import Base from '../layouts/Base.astro';
+import DishArt from '../components/DishArt.astro';
+import { site, dishes, story, mapsEmbed, mapsDirections } from '../data/site';
+
+const addressLine = [site.address.street, site.address.number].filter(Boolean).join(' No: ');
+const groups = [
+  { id: 'hepsi', label: 'Hepsi' },
+  { id: 'sicak', label: 'Sıcak helvalar' },
+  { id: 'tahin', label: 'Tahin & eve götürmelik' },
+  { id: 'yanina', label: 'Yanına' },
+];
+const marquee = ['İrmik helvası', 'Cennet çamuru', 'Dubai çikolatalı', 'Tahin helvası', 'Lotus', 'Tahin & pekmez', 'Yaz helvası', 'Sıcak helva, soğuk dondurma'];
+---
+<Base
+  title={`${site.name} ${site.branch} · Sıcak helva, soğuk dondurma`}
+  description="Helvacı Ali Pursaklar şubesi: sıcak irmik helvası, dondurma, tahin helvası ve pekmez. Şehit Ahmet Edem Caddesi, gece 1'e kadar açık."
+>
+  <div class="draft-note" role="note">
+    Tanıtım amaçlı taslak tasarımdır, işletmenin resmi sitesi değildir.
+  </div>
+
+  <header class="top" data-top>
+    <div class="wrap top-in">
+      <a class="brand" href="#ana" aria-label="Helvacı Ali Pursaklar, başa dön">
+        <svg viewBox="0 0 40 40" aria-hidden="true" class="brand-mark">
+          <circle cx="20" cy="20" r="19" fill="var(--pekmez)" />
+          <path d="M9 24 C 9 15 15 11 20 11 C 25 11 31 15 31 24 C 27 26 24 23 20 26 C 16 23 13 26 9 24 Z" fill="var(--irmik)" />
+          <path d="M14 30 Q 20 33 26 30" stroke="var(--tahin)" stroke-width="2" fill="none" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text"><b>Helvacı Ali</b><small>Pursaklar</small></span>
+      </a>
+      <nav aria-label="Bölümler" class="nav">
+        <a href="#lezzetler">Lezzetler</a>
+        <a href="#hikaye">Hikâye</a>
+        <a href="#sube">Şube</a>
+      </nav>
+      <div class="top-actions">
+        <span class="live" data-live hidden><i></i><span data-live-text>Şu an açık</span></span>
+        <button class="theme-btn" type="button" data-theme-btn aria-label="Gece ve gündüz görünümü arasında geç">
+          <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+          <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="ana">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="ebru" data-ebru aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <p class="eyebrow">1900’den beri · İnegöl’den Pursaklar’a</p>
+          <h1 id="hero-title" class="display">
+            <span class="l1">Sıcak helva,</span>
+            <span class="l2">soğuk <em>dondurma</em>.</span>
+          </h1>
+          <p class="lead">
+            İnegöl’deki küçük bir helva, boza ve şıra dükkânında başlayan tarif, dört kuşak sonra Şehit Ahmet Edem Caddesi’nde.
+            Tavadan yeni inmiş irmik helvası, altında soğuk dondurma. Gece 1’e kadar.
+          </p>
+          <div class="cta">
+            <a class="btn" href={mapsDirections} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--bg)"/></svg>
+              Yol tarifi al
+            </a>
+            <a class="btn ghost" href="#lezzetler">Lezzetlere bak</a>
+          </div>
+          <dl class="facts">
+            <div><dt>Açık</dt><dd>{site.hours.label}</dd></div>
+            <div><dt>Adres</dt><dd>{site.address.street}</dd></div>
+            <div><dt>Şube</dt><dd>{site.openedOn}’ten beri</dd></div>
+          </dl>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="plate-ring"></div>
+          <DishArt art="sade" class="hero-dish" />
+          <svg class="badge" viewBox="0 0 200 200">
+            <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+            <text><textPath href="#circ">SICAK HELVA · SOĞUK DONDURMA · SICAK HELVA · SOĞUK DONDURMA · </textPath></text>
+          </svg>
+        </div>
+      </div>
+      <p class="stir-hint" aria-hidden="true">İmleçle karıştırın</p>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        {[0, 1].map(() => marquee.map(m => <span>{m}<i>✦</i></span>))}
+      </div>
+    </div>
+
+    <!-- LEZZETLER -->
+    <section id="lezzetler" class="menu" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Lezzetler</p>
+          <h2 id="menu-title" class="display">Kaşığı soğuk olan,<br /> helvası sıcak olan.</h2>
+          <p class="muted">Sıcak irmik helvaları dondurmayla gelir. Tahin helvası ve pekmez ise eve götürmelik.</p>
+        </div>
+        <div class="chips" role="group" aria-label="Lezzetleri süz">
+          {groups.map((g, i) => <button type="button" class="chip" data-filter={g.id} aria-pressed={i === 0 ? 'true' : 'false'}>{g.label}</button>)}
+        </div>
+        <ul class="grid" data-grid>
+          {dishes.map((d) => (
+            <li class="card reveal" data-group={d.group} style={`view-transition-name: card-${d.id}`}>
+              <div class="card-art"><DishArt art={d.art} title={d.name} /></div>
+              <div class="card-body">
+                <h3>{d.name}</h3>
+                <p>{d.note}</p>
+              </div>
+              {d.tag && <span class="tag">{d.tag}</span>}
+            </li>
+          ))}
+        </ul>
+        <p class="menu-note">Fiyatlar ve günün çeşitleri için şubeye uğrayın ya da Instagram’dan yazın.</p>
+      </div>
+    </section>
+
+    <!-- SICAK SOĞUK -->
+    <section class="ritual" aria-labelledby="ritual-title">
+      <div class="wrap ritual-in">
+        <div class="ritual-art">
+          <div class="ritual-sticky">
+            <div class="ritual-dish"><DishArt art="cennet" /></div>
+            <div class="temp temp-hot">sıcak</div>
+            <div class="temp temp-cold">soğuk</div>
+          </div>
+        </div>
+        <ol class="ritual-steps">
+          <li class="reveal">
+            <span class="num">01</span>
+            <h2 id="ritual-title" class="display">İrmik ağır ağır kavrulur.</h2>
+            <p>Helvanın kokusu tezgâhtan önce kapıya ulaşır. Renk altın sarısına dönene kadar acele yok.</p>
+          </li>
+          <li class="reveal">
+            <span class="num">02</span>
+            <h3 class="display">Sıcak sıcak tabağa iner.</h3>
+            <p>Sade, fıstıklı, çikolatalı ya da lotuslu. Hangisini seçerseniz seçin, tavadan çıktığı gibi.</p>
+          </li>
+          <li class="reveal">
+            <span class="num">03</span>
+            <h3 class="display">Dondurmayla buluşur.</h3>
+            <p>İlk kaşıkta sıcak ve soğuk aynı anda. Helvacı Ali’yi Helvacı Ali yapan da bu.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- HİKÂYE -->
+    <section id="hikaye" class="story" aria-labelledby="story-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Hikâye</p>
+          <h2 id="story-title" class="display">Dört kuşaktır<br /> aynı tava.</h2>
+        </div>
+      </div>
+      <div class="timeline" tabindex="0" aria-label="Helvacı Ali’nin hikâyesi, yatay kaydırılabilir">
+        <ol>
+          {story.map((s, i) => (
+            <li class="moment" style={`--i:${i}`}>
+              <span class="year display">{s.year}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- ŞUBE -->
+    <section id="sube" class="branch" aria-labelledby="branch-title">
+      <div class="wrap branch-in">
+        <div class="branch-copy reveal">
+          <p class="eyebrow">Pursaklar şubesi</p>
+          <h2 id="branch-title" class="display">Akşam yürüyüşünün<br /> tatlı durağı.</h2>
+          <address>
+            <span>{addressLine}</span>
+            <span>{site.address.district}</span>
+            <span>{site.address.city}</span>
+          </address>
+          <ul class="hours">
+            <li><span>Her gün</span><b>{site.hours.label}</b></li>
+            <li><span>Şu an</span><b data-live-long>…</b></li>
+          </ul>
+          <div class="cta">
+            <a class="btn irmik" href={mapsDirections} target="_blank" rel="noopener">Yol tarifi al</a>
+            {site.phone && <a class="btn ghost" href={`tel:${site.phone}`}>Ara</a>}
+            {site.whatsapp && <a class="btn ghost" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>}
+            <a class="btn ghost" href={site.instagram} target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>
+              {site.instagramHandle}
+            </a>
+          </div>
+        </div>
+        <div class="map reveal" data-map>
+          <div class="map-facade">
+            <svg viewBox="0 0 400 300" aria-hidden="true" class="map-sketch">
+              <g fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" opacity=".18">
+                <path d="M-20 210 C 80 190 160 230 240 180 S 360 120 430 140" />
+                <path d="M120 -20 C 140 80 110 160 150 320" />
+                <path d="M260 -20 C 250 90 300 200 280 320" />
+              </g>
+              <g fill="none" stroke="currentColor" stroke-width="3" opacity=".12">
+                <path d="M-20 90 L 430 60" /><path d="M-20 270 L 430 250" /><path d="M40 -20 L 70 320" /><path d="M350 -20 L 330 320" />
+              </g>
+            </svg>
+            <div class="pin" aria-hidden="true">
+              <svg viewBox="0 0 40 52"><path d="M20 51s18-17 18-31A18 18 0 1 0 2 20c0 14 18 31 18 31Z" fill="var(--kiraz)"/><circle cx="20" cy="19" r="7" fill="var(--tahin)"/></svg>
+            </div>
+            <button type="button" class="btn" data-map-load>Haritayı göster</button>
+            <p class="map-small">Harita Google Haritalar’dan yüklenir.</p>
+          </div>
+          <template data-map-tpl>
+            <iframe title="Helvacı Ali Pursaklar konumu" src={mapsEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAPANIŞ -->
+    <section class="closing" aria-label="Davet">
+      <div class="wrap closing-in reveal">
+        <p class="display big">Bu akşam bir kaşık<br /> sıcak helva?</p>
+        <a class="btn irmik" href={mapsDirections} target="_blank" rel="noopener">Şubeye git</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <b class="display">Helvacı Ali</b> Pursaklar
+        <p>{addressLine}, {site.address.district}, {site.address.city}</p>
+      </div>
+      <div class="foot-links">
+        <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={mapsDirections} target="_blank" rel="noopener">Yol tarifi</a>
+      </div>
+      <p class="foot-note">
+        Tanıtım amaçlı taslak tasarım. Helvacı Ali adı ve markası sahiplerine aittir.
+        Bilgiler herkese açık kaynaklardan derlenmiştir, ziyaret öncesi şubeden teyit edin.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    import { mountEbru } from '../scripts/ebru';
+    import { site } from '../data/site';
+
+    // Ebru zemini
+    const cv = document.querySelector<HTMLCanvasElement>('[data-ebru]');
+    if (cv) mountEbru(cv);
+
+    // Gece/gündüz
+    document.querySelector('[data-theme-btn]')?.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.dataset.theme === 'night' ? 'day' : 'night';
+      const apply = () => { root.dataset.theme = next; try { localStorage.setItem('ha-theme', next); } catch {} };
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(apply);
+      else apply();
+    });
+
+    // Şu an açık mı (İstanbul saati)
+    const nowParts = () => {
+      const f = new Intl.DateTimeFormat('tr-TR', { hour: 'numeric', minute: 'numeric', hourCycle: 'h23', timeZone: 'Europe/Istanbul' });
+      const [h, m] = f.format(new Date()).split(':').map(Number);
+      return { h, m };
+    };
+    const updateLive = () => {
+      const { h, m } = nowParts();
+      const { open, close } = site.hours;
+      const isOpen = close < open ? (h >= open || h < close) : (h >= open && h < close);
+      const mins = h * 60 + m;
+      const closeMins = close * 60 + (close < open && h >= open ? 24 * 60 : 0);
+      const left = closeMins - mins;
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const shortTxt = isOpen ? 'Şu an açık' : 'Şu an kapalı';
+      const longTxt = isOpen
+        ? (left <= 60 ? `Açık, ${left} dakika sonra kapanıyor` : `Açık, ${pad(close)}:00’e kadar`)
+        : `Kapalı, ${pad(open)}:00’da açılıyor`;
+      const live = document.querySelector<HTMLElement>('[data-live]');
+      if (live) { live.hidden = false; live.dataset.open = String(isOpen); live.querySelector('[data-live-text]')!.textContent = shortTxt; }
+      const long = document.querySelector('[data-live-long]');
+      if (long) long.textContent = longTxt;
+    };
+    updateLive(); setInterval(updateLive, 60_000);
+
+    // Menü süzme, View Transitions ile
+    const chips = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-grid] > li')];
+    chips.forEach((c) => c.addEventListener('click', () => {
+      const g = c.dataset.filter!;
+      const run = () => {
+        chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+        cards.forEach((card) => { card.hidden = !(g === 'hepsi' || card.dataset.group === g); });
+      };
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(run);
+      else run();
+    }));
+
+    // Harita: tıklanınca yüklenir (hız ve gizlilik)
+    document.querySelector('[data-map-load]')?.addEventListener('click', () => {
+      const box = document.querySelector('[data-map]')!;
+      const tpl = box.querySelector<HTMLTemplateElement>('[data-map-tpl]')!;
+      box.querySelector('.map-facade')?.remove();
+      box.appendChild(tpl.content.cloneNode(true));
+    });
+
+    // Üst bar kaydırınca sıkılaşır
+    const top = document.querySelector<HTMLElement>('[data-top]');
+    const onScroll = () => top?.classList.toggle('scrolled', scrollY > 24);
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // Kaydırma animasyonu desteklemeyen tarayıcılar için
+    if (document.documentElement.classList.contains('no-sda')) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+  </script>
+</Base>
+
+<style>
+  /* taslak notu */
+  .draft-note {
+    text-align: center; font-size: .78rem; padding: .45rem 1rem;
+    background: var(--pekmez); color: var(--tahin); letter-spacing: .02em;
+  }
+  :root[data-theme='night'] .draft-note { background: var(--irmik); color: var(--pekmez); }
+
+  /* üst bar */
+  .top { position: sticky; top: 0; z-index: 50; transition: background .3s, box-shadow .3s, backdrop-filter .3s; }
+  .top.scrolled { background: color-mix(in oklch, var(--bg) 78%, transparent); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 1px 0 var(--line); }
+  .top-in { display: flex; align-items: center; gap: 1.5rem; padding-block: .9rem; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+  .brand-mark { width: 40px; height: 40px; flex: none; }
+  .brand-text { display: grid; line-height: 1.05; }
+  .brand-text b { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: 1.25rem; font-weight: 600; }
+  .brand-text small { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); }
+  .nav { display: flex; gap: 1.6rem; margin-left: auto; }
+  .nav a { text-decoration: none; font-weight: 600; font-size: .95rem; position: relative; }
+  .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; background: var(--irmik); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  .nav a:hover::after { transform: scaleX(1); }
+  .top-actions { display: flex; align-items: center; gap: .7rem; }
+  .live { display: inline-flex; align-items: center; gap: .45rem; font-size: .8rem; font-weight: 700; padding: .35rem .75rem; border-radius: 99px; border: 1px solid var(--line); }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--fistik); box-shadow: 0 0 0 0 var(--fistik); animation: ping 2s infinite; }
+  .live[data-open='false'] i { background: var(--kiraz); animation: none; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 7px transparent; } }
+  .theme-btn { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+  .theme-btn svg { width: 20px; height: 20px; grid-area: 1/1; transition: transform .5s, opacity .3s; }
+  :root[data-theme='night'] .theme-btn .sun, :root:not([data-theme='night']) .theme-btn .moon { opacity: 0; transform: rotate(-90deg) scale(.5); }
+  @media (max-width: 760px) { .nav { display: none; } .top-actions { margin-left: auto; } }
+
+  /* hero */
+  .hero { position: relative; isolation: isolate; min-height: min(92svh, 900px); display: grid; align-items: center; overflow: clip; margin-top: -72px; padding-top: 72px; }
+  .ebru { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; background: radial-gradient(120% 80% at 70% 40%, var(--bg-2), var(--bg)); }
+  .hero-in { display: grid; grid-template-columns: 1.15fr .85fr; gap: 2rem; align-items: center; padding-block: 3rem 5rem; }
+  .hero h1 { font-size: clamp(3.2rem, 1.6rem + 7vw, 7.6rem); margin: .3em 0 .35em; }
+  .hero h1 span { display: block; }
+  .hero h1 em { font-style: italic; color: var(--bakir); font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144; }
+  :root[data-theme='night'] .hero h1 em { color: var(--irmik); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 .l1, .hero h1 .l2, .hero .lead, .hero .cta, .hero .facts { animation: up 1s cubic-bezier(.2,.8,.2,1) both; }
+    .hero h1 .l2 { animation-delay: .12s; } .hero .lead { animation-delay: .24s; } .hero .cta { animation-delay: .34s; } .hero .facts { animation-delay: .44s; }
+    .hero-dish { animation: settle 1.4s cubic-bezier(.2,.8,.2,1) both .2s; }
+  }
+  @keyframes up { from { opacity: 0; transform: translateY(28px); } }
+  @keyframes settle { from { opacity: 0; transform: translateY(-40px) rotate(-6deg) scale(.9); } }
+  .lead { max-width: 34ch; font-size: clamp(1.05rem, 1rem + .3vw, 1.25rem); color: var(--ink-soft); }
+  .cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 0; margin: 2.4rem 0 0; border-top: 1px solid var(--line); }
+  .facts div { padding: 1rem 1.6rem 0 0; margin-right: 1.6rem; }
+  .facts div + div { border-left: 1px solid var(--line); padding-left: 1.6rem; }
+  .facts dt { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
+  .facts dd { margin: .2rem 0 0; font-weight: 700; }
+  .hero-art { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+  .plate-ring { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklch, var(--card) 85%, transparent) 55%, transparent 56%), conic-gradient(from 0deg, var(--line), transparent 30%, var(--line) 60%, transparent); box-shadow: 0 40px 80px -30px color-mix(in oklch, var(--pekmez) 45%, transparent); }
+  .hero-dish { position: relative; width: 82%; filter: drop-shadow(0 18px 18px color-mix(in oklch, var(--pekmez) 25%, transparent)); }
+  .badge { position: absolute; width: 38%; right: -2%; top: -2%; font: 700 13.5px/1 var(--body); letter-spacing: .22em; fill: var(--ink); }
+  @media (prefers-reduced-motion: no-preference) { .badge { animation: spin 22s linear infinite; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .stir-hint { position: absolute; bottom: 1.4rem; left: 50%; translate: -50% 0; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+  @media (hover: none) { .stir-hint { display: none; } }
+  @media (max-width: 860px) {
+    .hero-in { grid-template-columns: 1fr; padding-block: 2rem 4rem; }
+    .hero-art { order: -1; width: min(78vw, 380px); margin: 0 auto -1rem; }
+    .facts div { padding-right: 1rem; margin-right: 1rem; } .facts div + div { padding-left: 1rem; }
+  }
+
+  /* marquee */
+  .marquee { overflow: hidden; background: var(--pekmez); color: var(--tahin); padding: 1.05rem 0; transform: rotate(-1.4deg); margin: -1rem -2vw 0; position: relative; z-index: 2; }
+  :root[data-theme='night'] .marquee { background: var(--irmik); color: var(--pekmez); }
+  .marquee-track { display: flex; width: max-content; animation: slide 38s linear infinite; }
+  .marquee span { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1; font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); font-style: italic; white-space: nowrap; padding-inline: 1.2rem; display: inline-flex; align-items: center; gap: 2.4rem; }
+  .marquee i { font-style: normal; color: var(--irmik); font-size: .7em; }
+  :root[data-theme='night'] .marquee i { color: var(--pekmez); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+  /* bölüm başlıkları */
+  .section-head { max-width: 720px; margin-bottom: 2.4rem; }
+  .section-head h2 { font-size: clamp(2.4rem, 1.4rem + 4vw, 4.6rem); margin: .25em 0 .3em; }
+  .muted { color: var(--ink-soft); max-width: 52ch; }
+
+  /* menü */
+  .menu { padding: clamp(5rem, 10vw, 9rem) 0 4rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .chip { font: inherit; font-weight: 700; font-size: .9rem; padding: .6rem 1.1rem; border-radius: 99px; border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+  .chip:hover { border-color: var(--ink); }
+  .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1.1rem; }
+  .card { position: relative; background: var(--card); border-radius: var(--radius); padding: 1rem 1rem 1.3rem; border: 1px solid var(--line); container-type: inline-size; transition: transform .45s cubic-bezier(.2,.9,.3,1.3), box-shadow .45s; }
+  .card:hover { transform: translateY(-6px) rotate(-.6deg); box-shadow: 0 30px 50px -28px color-mix(in oklch, var(--pekmez) 55%, transparent); }
+  .card-art { background: radial-gradient(70% 60% at 50% 55%, color-mix(in oklch, var(--irmik) 22%, transparent), transparent 70%); border-radius: calc(var(--radius) - 10px); padding: .6rem 1rem 0; }
+  .card:hover .card-art :global(svg) { transform: scale(1.05) rotate(-2deg); }
+  .card-art :global(svg) { transition: transform .6s cubic-bezier(.2,.9,.3,1.3); }
+  .card-body { padding: .6rem .4rem 0; }
+  .card h3 { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 72; font-weight: 600; font-size: 1.5rem; margin: 0 0 .25rem; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+  .tag { position: absolute; top: 1rem; left: 1rem; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: .35rem .65rem; border-radius: 99px; background: var(--pekmez); color: var(--tahin); }
+  :root[data-theme='night'] .tag { background: var(--irmik); color: var(--pekmez); }
+  .menu-note { margin-top: 2rem; color: var(--ink-soft); font-size: .92rem; }
+  ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+
+  /* ritüel */
+  .ritual { padding: 4rem 0; background: linear-gradient(var(--bg), var(--bg-2) 30%, var(--bg-2) 70%, var(--bg)); }
+  .ritual-in { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .ritual-sticky { position: sticky; top: 14vh; aspect-ratio: 1; display: grid; place-items: center; }
+  .ritual-dish { width: 86%; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ritual-dish { animation: turn linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+      .temp-hot { animation: drift-up linear both; animation-timeline: view(); }
+      .temp-cold { animation: drift-down linear both; animation-timeline: view(); }
+    }
+  }
+  @keyframes turn { from { transform: rotate(-14deg) scale(.86); } to { transform: rotate(10deg) scale(1.06); } }
+  @keyframes drift-up { from { translate: 0 40px; } to { translate: 0 -60px; } }
+  @keyframes drift-down { from { translate: 0 -40px; } to { translate: 0 60px; } }
+  .temp { position: absolute; font-family: var(--display); font-style: italic; font-size: clamp(1.4rem, 1rem + 1.5vw, 2.4rem); padding: .2em .7em; border-radius: 99px; }
+  .temp-hot { top: 8%; left: 2%; background: var(--kiraz); color: var(--tahin); rotate: -8deg; }
+  .temp-cold { bottom: 10%; right: 0; background: var(--card); color: var(--ink); border: 1px solid var(--line); rotate: 6deg; }
+  .ritual-steps { list-style: none; margin: 0; padding: 10vh 0; display: grid; gap: 32vh; }
+  .ritual-steps li { max-width: 30rem; }
+  .ritual-steps .num { font-weight: 800; letter-spacing: .2em; color: var(--bakir); font-size: .85rem; }
+  .ritual-steps h2, .ritual-steps h3 { font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); margin: .3em 0; }
+  .ritual-steps p { color: var(--ink-soft); font-size: 1.1rem; }
+  @media (max-width: 860px) {
+    .ritual-in { grid-template-columns: 1fr; gap: 0; }
+    .ritual-sticky { position: relative; top: 0; width: min(80vw, 360px); margin: 0 auto; }
+    .ritual-steps { gap: 3.5rem; padding: 2rem 0; }
+  }
+
+  /* hikâye */
+  .story { padding: clamp(5rem, 10vw, 8rem) 0 4rem; }
+  .timeline { overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem 0 2rem; scrollbar-width: thin; scrollbar-color: var(--irmik) transparent; }
+  .timeline ol { list-style: none; margin: 0; padding: 0 max(1.25rem, calc((100vw - 1180px) / 2)); display: flex; gap: 1.1rem; width: max-content; }
+  .moment { scroll-snap-align: start; width: min(78vw, 340px); padding: 1.6rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); position: relative; }
+  .moment::before { content: ''; position: absolute; left: 1.6rem; right: -1.1rem; top: 4.9rem; height: 2px; background: repeating-linear-gradient(90deg, var(--irmik) 0 8px, transparent 8px 14px); }
+  .moment:last-child::before { right: 1.6rem; }
+  .year { font-size: 3.2rem; color: var(--bakir); display: block; }
+  :root[data-theme='night'] .year { color: var(--irmik); }
+  .moment h3 { margin: 1.4rem 0 .3rem; font-size: 1.15rem; }
+  .moment p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .moment { animation: pop linear both; animation-timeline: view(inline); animation-range: entry 0% entry 60%; }
+    }
+  }
+  @keyframes pop { from { opacity: .2; transform: translateY(24px) rotate(2deg); } }
+
+  /* şube */
+  .branch { padding: 4rem 0 6rem; }
+  .branch-in { display: grid; grid-template-columns: .95fr 1.05fr; gap: 3rem; align-items: center; }
+  .branch h2 { font-size: clamp(2.4rem, 1.4rem + 3.6vw, 4.2rem); margin: .25em 0 .5em; }
+  address { font-style: normal; display: grid; font-size: 1.1rem; font-weight: 600; }
+  address span + span { font-weight: 400; color: var(--ink-soft); }
+  .hours { list-style: none; padding: 0; margin: 1.6rem 0; border-top: 1px solid var(--line); }
+  .hours li { display: flex; justify-content: space-between; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .map { position: relative; aspect-ratio: 4/3.4; border-radius: calc(var(--radius) + 8px); overflow: hidden; background: var(--card); border: 1px solid var(--line); }
+  .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  :root[data-theme='night'] .map iframe { filter: invert(.9) hue-rotate(180deg) sepia(.25); }
+  .map-facade { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 1rem; text-align: center; }
+  .map-sketch { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink); }
+  .pin { width: 52px; position: relative; animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+  .map-facade .btn { position: relative; }
+  .map-small { position: relative; margin: 0; font-size: .78rem; color: var(--ink-soft); }
+  @media (max-width: 860px) { .branch-in { grid-template-columns: 1fr; } }
+
+  /* kapanış */
+  .closing { padding: clamp(4rem, 9vw, 7rem) 0; background: var(--pekmez); color: var(--tahin); }
+  :root[data-theme='night'] .closing { background: oklch(16% 0.03 40); }
+  .closing-in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2rem; }
+  .big { font-size: clamp(2.6rem, 1.4rem + 5vw, 5.6rem); margin: 0; }
+
+  /* footer */
+  .foot { padding: 3rem 0 2.5rem; font-size: .92rem; }
+  .foot-in { display: grid; grid-template-columns: 1fr auto; gap: 1.2rem 2rem; }
+  .foot b { font-size: 1.3rem; }
+  .foot p { margin: .3rem 0 0; color: var(--ink-soft); }
+  .foot-links { display: flex; gap: 1.2rem; align-items: start; }
+  .foot-note { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.2rem; font-size: .8rem; }
+  @media (max-width: 600px) { .foot-in { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,1 @@
+{ "name": "Helvacı Ali Pursaklar", "short_name": "Helvacı Ali", "start_url": "./", "display": "standalone", "background_color": "#f3e6cf", "theme_color": "#3a1f14", "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }
