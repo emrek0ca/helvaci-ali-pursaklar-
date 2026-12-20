@@ -25,8 +25,8 @@ void main(){
   vec3 irmik = mix(vec3(.85,.60,.31), vec3(.78,.50,.22), night);
   vec3 pekmez = mix(vec3(.30,.15,.08), vec3(.55,.30,.14), night*.5);
   vec3 col = mix(tahin, cream, smoothstep(.2,.8,f));
-  col = mix(col, irmik, smoothstep(.62,.92,band) * smoothstep(.35,.75,w.y) * (.75 - night*.3));
-  col = mix(col, pekmez, smoothstep(.86,.99,band) * smoothstep(.45,.9,w.x) * .8);
+  col = mix(col, irmik, smoothstep(.62,.92,band) * smoothstep(.35,.75,w.y) * (.55 - night*.15));
+  col = mix(col, pekmez, smoothstep(.86,.99,band) * smoothstep(.45,.9,w.x) * .45);
   // kenarlara doğru sakinleş
   float vig = smoothstep(1.25, .2, length((uv-.5)*vec2(1.4,1.)));
   col = mix(tahin, col, .35 + .65*vig);

@@ -422,6 +422,14 @@ const marquee = ['İrmik helvası', 'Cennet çamuru', 'Dubai çikolatalı', 'Tah
   .card p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
   .tag { position: absolute; top: 1rem; left: 1rem; font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: .35rem .65rem; border-radius: 99px; background: var(--pekmez); color: var(--tahin); }
   :root[data-theme='night'] .tag { background: var(--irmik); color: var(--pekmez); }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .card { padding: .6rem .6rem 1rem; border-radius: 22px; }
+    .card h3 { font-size: 1.12rem; }
+    .card p { font-size: .82rem; line-height: 1.45; }
+    .tag { top: .6rem; left: .6rem; font-size: .6rem; padding: .3rem .5rem; }
+    .card-body { padding: .4rem .2rem 0; }
+  }
   .menu-note { margin-top: 2rem; color: var(--ink-soft); font-size: .92rem; }
   ::view-transition-group(*) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2,.8,.2,1); }
 
