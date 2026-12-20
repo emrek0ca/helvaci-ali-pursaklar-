@@ -22,10 +22,10 @@ void main(){
   float band = sin(f*14. + w.x*6.) * .5 + .5;
   vec3 tahin = mix(vec3(.953,.902,.812), vec3(.20,.12,.08), night*.86);
   vec3 cream = mix(vec3(.985,.95,.885), vec3(.27,.17,.11), night*.86);
-  vec3 irmik = vec3(.85,.60,.31);
+  vec3 irmik = mix(vec3(.85,.60,.31), vec3(.78,.50,.22), night);
   vec3 pekmez = mix(vec3(.30,.15,.08), vec3(.55,.30,.14), night*.5);
   vec3 col = mix(tahin, cream, smoothstep(.2,.8,f));
-  col = mix(col, irmik, smoothstep(.62,.92,band) * smoothstep(.35,.75,w.y) * .75);
+  col = mix(col, irmik, smoothstep(.62,.92,band) * smoothstep(.35,.75,w.y) * (.75 - night*.3));
   col = mix(col, pekmez, smoothstep(.86,.99,band) * smoothstep(.45,.9,w.x) * .8);
   // kenarlara doğru sakinleş
   float vig = smoothstep(1.25, .2, length((uv-.5)*vec2(1.4,1.)));

@@ -75,10 +75,10 @@ const marquee = ['İrmik helvası', 'Cennet çamuru', 'Dubai çikolatalı', 'Tah
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="plate-ring"></div>
-          <DishArt art="sade" class="hero-dish" />
+          <div class="hero-dish"><DishArt art="sade" /></div>
           <svg class="badge" viewBox="0 0 200 200">
             <defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
-            <text><textPath href="#circ">SICAK HELVA · SOĞUK DONDURMA · SICAK HELVA · SOĞUK DONDURMA · </textPath></text>
+            <text><textPath href="#circ" textLength="462" lengthAdjust="spacing">SICAK HELVA · SOĞUK DONDURMA · 1900 · </textPath></text>
           </svg>
         </div>
       </div>
@@ -376,9 +376,10 @@ const marquee = ['İrmik helvası', 'Cennet çamuru', 'Dubai çikolatalı', 'Tah
   .facts dt { font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
   .facts dd { margin: .2rem 0 0; font-weight: 700; }
   .hero-art { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-  .plate-ring { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklch, var(--card) 85%, transparent) 55%, transparent 56%), conic-gradient(from 0deg, var(--line), transparent 30%, var(--line) 60%, transparent); box-shadow: 0 40px 80px -30px color-mix(in oklch, var(--pekmez) 45%, transparent); }
-  .hero-dish { position: relative; width: 82%; filter: drop-shadow(0 18px 18px color-mix(in oklch, var(--pekmez) 25%, transparent)); }
-  .badge { position: absolute; width: 38%; right: -2%; top: -2%; font: 700 13.5px/1 var(--body); letter-spacing: .22em; fill: var(--ink); }
+  .plate-ring { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle at 50% 45%, color-mix(in oklch, var(--irmik) 30%, transparent), transparent 62%); border: 1px solid var(--line); }
+  .plate-ring::after { content: ''; position: absolute; inset: 7%; border-radius: 50%; border: 1px dashed color-mix(in oklch, var(--irmik) 45%, transparent); }
+  .hero-dish { position: relative; z-index: 1; width: 86%; filter: drop-shadow(0 18px 18px color-mix(in oklch, var(--pekmez) 25%, transparent)); }
+  .badge { position: absolute; width: 34%; right: 0; top: 0; font: 700 14px/1 var(--body); fill: var(--ink); z-index: 2; }
   @media (prefers-reduced-motion: no-preference) { .badge { animation: spin 22s linear infinite; } }
   @keyframes spin { to { transform: rotate(360deg); } }
   .stir-hint { position: absolute; bottom: 1.4rem; left: 50%; translate: -50% 0; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
@@ -455,8 +456,8 @@ const marquee = ['İrmik helvası', 'Cennet çamuru', 'Dubai çikolatalı', 'Tah
 
   /* hikâye */
   .story { padding: clamp(5rem, 10vw, 8rem) 0 4rem; }
-  .timeline { overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem 0 2rem; scrollbar-width: thin; scrollbar-color: var(--irmik) transparent; }
-  .timeline ol { list-style: none; margin: 0; padding: 0 max(1.25rem, calc((100vw - 1180px) / 2)); display: flex; gap: 1.1rem; width: max-content; }
+  .timeline { overflow-x: auto; overscroll-behavior-x: contain; padding-inline: max(1.25rem, calc((100% - 1180px) / 2)); scroll-padding-inline: max(1.25rem, calc((100% - 1180px) / 2)); scroll-snap-type: x mandatory; padding: 1rem 0 2rem; scrollbar-width: thin; scrollbar-color: var(--irmik) transparent; }
+  .timeline ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.1rem; width: max-content; }
   .moment { scroll-snap-align: start; width: min(78vw, 340px); padding: 1.6rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); position: relative; }
   .moment::before { content: ''; position: absolute; left: 1.6rem; right: -1.1rem; top: 4.9rem; height: 2px; background: repeating-linear-gradient(90deg, var(--irmik) 0 8px, transparent 8px 14px); }
   .moment:last-child::before { right: 1.6rem; }
