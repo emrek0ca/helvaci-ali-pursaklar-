@@ -456,7 +456,7 @@ const marquee = ['İrmik helvası', 'Cennet çamuru', 'Dubai çikolatalı', 'Tah
 
   /* hikâye */
   .story { padding: clamp(5rem, 10vw, 8rem) 0 4rem; }
-  .timeline { overflow-x: auto; overscroll-behavior-x: contain; padding-inline: max(1.25rem, calc((100% - 1180px) / 2)); scroll-padding-inline: max(1.25rem, calc((100% - 1180px) / 2)); scroll-snap-type: x mandatory; padding: 1rem 0 2rem; scrollbar-width: thin; scrollbar-color: var(--irmik) transparent; }
+  .timeline { overflow-x: auto; overscroll-behavior-x: contain; padding-inline: max(1.25rem, calc((100% - 1180px) / 2)); scroll-padding-inline: max(1.25rem, calc((100% - 1180px) / 2)); scroll-snap-type: x mandatory; padding-block: 1rem 2rem; scrollbar-width: thin; scrollbar-color: var(--irmik) transparent; }
   .timeline ol { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.1rem; width: max-content; }
   .moment { scroll-snap-align: start; width: min(78vw, 340px); padding: 1.6rem; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); position: relative; }
   .moment::before { content: ''; position: absolute; left: 1.6rem; right: -1.1rem; top: 4.9rem; height: 2px; background: repeating-linear-gradient(90deg, var(--irmik) 0 8px, transparent 8px 14px); }
